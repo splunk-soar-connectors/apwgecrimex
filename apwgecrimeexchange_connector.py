@@ -51,7 +51,12 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         # An html response, treat it like an error
@@ -79,14 +84,21 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -139,7 +151,9 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = host + endpoint
@@ -151,7 +165,12 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
                 **kwargs,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                resp_json,
+            )
         self.debug_print(r)
         return self._process_response(r, action_result)
 
@@ -167,7 +186,9 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         self.save_progress("Connecting to endpoint")
         headers = {"Authorization": self._APWG_key, "Content-Type": "application/json"}
         # make rest call
-        ret_val, response = self._make_rest_call(self._base_url, "/phish", action_result, headers=headers)
+        ret_val, response = self._make_rest_call(
+            self._base_url, "/phish", action_result, headers=headers
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -216,7 +237,9 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         endpoint = "/phish?" + filter1 + "=" + url + "&mod_date_start=" + str(time)
         self.debug_print(endpoint)
         # make rest call
-        ret_val, response = self._make_rest_call(self._base_url, endpoint, action_result, headers=headers)
+        ret_val, response = self._make_rest_call(
+            self._base_url, endpoint, action_result, headers=headers
+        )
         self.debug_print(ret_val)
         self.debug_print(response)
 
