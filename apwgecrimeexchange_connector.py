@@ -26,7 +26,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from apwgecrimeexchange_consts import *
+import apwgecrimeexchange_consts as consts
 
 
 class RetVal(tuple):
@@ -193,10 +193,10 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
             # for now the return is commented out, but after implementation, return from here
-            self.save_progress(ECRIMEX_ERR_CONNECTIVITY_TEST)
+            self.save_progress(consts.ECRIMEX_ERR_CONNECTIVITY_TEST)
             return action_result.get_status()
 
-        self.save_progress(ECRIMEX_SUCC_CONNECTIVITY_TEST)
+        self.save_progress(consts.ECRIMEX_SUCC_CONNECTIVITY_TEST)
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _handle_url_reputation(self, param):
@@ -220,7 +220,7 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         time = self.get_epoch_time()
 
         if "exact" in filter1 and sanitize:
-            return action_result.set_status(phantom.APP_ERROR, ECRIMEX_SANITIZE_ERR_MESSAGE)
+            return action_result.set_status(phantom.APP_ERROR, consts.ECRIMEX_SANITIZE_ERR_MESSAGE)
 
         # Parsing url to remove sensitive data
         # Only need URL Scheme and netloc to query the ecrime database
