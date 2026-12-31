@@ -1,10 +1,10 @@
 # APWG eCrime Exchange
 
-Publisher: Splunk Community \
-Connector Version: 1.0.3 \
-Product Vendor: APWG \
-Product Name: eCrimeX \
-Minimum Product Version: 6.3.0
+Publisher: Splunk Community <br>
+Connector Version: 1.0.3 <br>
+Product Vendor: APWG <br>
+Product Name: eCrimeX <br>
+Minimum Product Version: 7.0.0
 
 APWG eCrime Exchange connector
 
@@ -18,14 +18,14 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
 [url reputation](#action-url-reputation) - Queries URL info
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -40,7 +40,7 @@ No Output
 
 Queries URL info
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -72,7 +72,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
