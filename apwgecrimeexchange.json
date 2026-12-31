@@ -19,8 +19,8 @@
         }
     ],
     "license": "Copyright (c) 2023-2025 Splunk Inc.",
-    "app_version": "1.0.3",
-    "utctime_updated": "2025-04-28T17:17:55.130691Z",
+    "app_version": "1.1.0",
+    "utctime_updated": "2026-12-31T23:34:22.146785Z",
     "package_name": "phantom_apwgecrimeexchange",
     "main_module": "apwgecrimeexchange_connector.py",
     "min_phantom_version": "7.0.0",
