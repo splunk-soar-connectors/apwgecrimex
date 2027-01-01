@@ -1,4 +1,4 @@
-# File: apwgecrimeexchange_connector.py
+# This source file is apwgecrimeexchange_connector.py.
 #
 # Copyright (c) 2023-2025 Splunk Inc.
 #
@@ -161,7 +161,6 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 **kwargs,
             )
         except Exception as e:
@@ -215,7 +214,6 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
         sanitize = param["sanitize_url"]
         filter1 = param["filter"]
         # Optional values should use the .get() function
-        # optional_parameter = param.get('optional_parameter', 'default_value')
 
         time = self.get_epoch_time()
 
@@ -230,7 +228,6 @@ class ApwgEcrimeExchangeConnector(BaseConnector):
             if parsed.scheme == "":
                 url = parsed.path
             else:
-                # url = parsed.scheme + "://" + parsed.hostname + "/"
                 url = parsed.hostname
             self.debug_print(url)
 

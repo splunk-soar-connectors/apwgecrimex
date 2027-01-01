@@ -1,4 +1,4 @@
-# File: apwgecrimeexchange_consts.py
+# This source file is apwgecrimeexchange_consts.py.
 #
 # Copyright (c) 2023-2025 Splunk Inc.
 #
